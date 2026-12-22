@@ -253,6 +253,7 @@
   .esp-chave { text-align: right; }
   .esp-chave small { display: block; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .8px; color: var(--text3); margin-bottom: 3px; }
   .esp-chave code { font-family: var(--mono); font-size: 12.5px; color: var(--text); background: var(--bg3); border: 1px solid var(--bdr); border-radius: 7px; padding: 3px 9px; }
+  .esp-chave-dica { display: block; font-size: 11px; color: var(--text3); margin-top: 4px; }
   .esp-imps { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 13px; }
   .chip-imp { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; padding: 4px 10px 4px 5px; border-radius: 8px; border: 1px solid var(--bdr); background: rgba(255,255,255,.02); color: var(--text2); }
   .chip-imp b { font-weight: 800; color: var(--text); background: rgba(0,131,62,.12); border-radius: 5px; padding: 0 6px; font-variant-numeric: tabular-nums; }
@@ -328,13 +329,20 @@
   .det-grade dt { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .7px; color: var(--text3); }
   .det-grade dd { font-size: 12.5px; color: var(--text); margin-top: 2px; overflow-wrap: anywhere; }
   .det-grade .larga { grid-column: 1 / -1; }
+  .det-acoes { display: flex; justify-content: flex-end; align-items: center; gap: 10px; margin-top: 10px; }
+  .det-nota { font-size: 12px; color: var(--text3); }
+  .limpar-hist { margin: 0 0 8px; }
+  .cf-marcas { margin-top: 14px; display: grid; gap: 10px; }
+  .cf-marcas:empty { display: none; }
+  .cf-marcar { margin: 0; color: var(--text); font-weight: 600; align-items: flex-start; }
+  .cf-marcar input { flex-shrink: 0; margin-top: 1px; }
   .badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 600; border: 1px solid; color: var(--text); white-space: nowrap; }
   .badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
   .b-pendente   { background: rgba(245,158,11,.12); border-color: rgba(245,158,11,.3); }   .b-pendente::before   { background: var(--amber2); }
   .b-imprimindo { background: rgba(37,99,235,.12); border-color: rgba(37,99,235,.3); }     .b-imprimindo::before { background: #60a5fa; }
   .b-impresso   { background: rgba(22,163,74,.1); border-color: rgba(22,163,74,.25); }     .b-impresso::before   { background: var(--green); }
-  .b-erro, .b-expirado, .b-vencido { background: rgba(220,38,38,.1); border-color: rgba(220,38,38,.25); }
-  .b-erro::before, .b-expirado::before, .b-vencido::before { background: var(--red); }
+  .b-erro, .b-expirado, .b-vencido, .b-travado { background: rgba(220,38,38,.1); border-color: rgba(220,38,38,.25); }
+  .b-erro::before, .b-expirado::before, .b-vencido::before, .b-travado::before { background: var(--red); }
   .b-cancelado  { background: rgba(107,107,107,.1); border-color: rgba(107,107,107,.25); } .b-cancelado::before  { background: var(--slate); }
   .tent { display: block; font-size: 11px; color: var(--warn-t); margin-top: 2px; }
   .cb.abrir { padding: 5px 7px; }
@@ -472,6 +480,7 @@
   <symbol id="i-impressora" viewBox="0 0 24 24"><path d="M7 9V4h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><path d="M7 14h10v6H7z"/></symbol>
   <symbol id="i-reimprimir" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.4"/><path d="M3.5 3.5v4.9h4.9"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-lixo" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
   <symbol id="i-alerta" viewBox="0 0 24 24"><path d="M12 9v4.5M12 17.2v.1"/><path d="M10.3 3.9 1.9 18.1A2 2 0 0 0 3.6 21h16.8a2 2 0 0 0 1.7-2.9L13.7 3.9a2 2 0 0 0-3.4 0z"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.1"/></symbol>
   <symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.7 2.7L16.5 9.5"/></symbol>
@@ -536,7 +545,7 @@
       <a href="#espacos" data-ir="espacos"><svg class="ic"><use href="#i-chave"/></svg>Espaços e chaves<span class="cont" id="nEsp" hidden></span></a>
       <a href="#instalar" data-ir="instalar"><svg class="ic"><use href="#i-baixar"/></svg>Instalar agente</a>
     </nav>
-    <p class="lado-pe">Painel 2.0<br>Fila no Supabase, agente nos PCs das impressoras.</p>
+    <p class="lado-pe">Painel 2.2<br>Fila no Supabase, agente nos PCs das impressoras.</p>
   </aside>
 
   <main class="conteudo">
@@ -614,6 +623,7 @@
           <div class="abas" id="filtros" role="group" aria-label="Filtrar trabalhos"></div>
           <label class="busca"><svg class="ic"><use href="#i-busca"/></svg>
             <input id="fBusca" type="search" placeholder="Nº, OP, lote, espaço, impressora ou código" aria-label="Buscar trabalhos"></label>
+          <button type="button" class="cb del limpar-hist" data-limpar-hist><svg class="ic"><use href="#i-lixo"/></svg>Limpar histórico</button>
         </div>
         <div class="tabela">
           <table>
@@ -775,6 +785,7 @@
   <div class="janela">
     <h3 id="mConfirmaT"></h3>
     <p class="sub" id="cfTexto"></p>
+    <div class="cf-marcas" id="cfMarcas"></div>
     <div class="rodape"><button class="btn btn-ghost" id="cfVoltar">Voltar</button><button class="btn btn-perigo" id="cfOk"></button></div>
   </div>
 </div>
@@ -807,13 +818,17 @@ const ic = (nome) => `<svg class="ic" aria-hidden="true"><use href="#i-${nome}"/
 const LS_CONEXAO = 'central-impressao:conexao';
 const LS_SESSAO = 'central-impressao:sessao';
 const SECOES = ['visao', 'imprimir', 'dispositivos', 'espacos', 'instalar'];
-const ROTULO = { pendente: 'Na fila', imprimindo: 'Imprimindo', impresso: 'Impresso', erro: 'Erro', cancelado: 'Cancelado', expirado: 'Expirado', vencido: 'Vencido' };
+const ROTULO = { pendente: 'Na fila', imprimindo: 'Imprimindo', impresso: 'Impresso', erro: 'Erro', cancelado: 'Cancelado', expirado: 'Expirado',
+                 vencido: 'Vencido', travado: 'Travado' };
 const FINAIS = ['impresso', 'erro', 'cancelado', 'expirado'];
+// "Imprimindo" que o banco já dá como terminado (apagavel): o PC parou no meio há mais que o tempo máximo.
+const travado = (j) => j.status === 'imprimindo' && j.apagavel === true;
+const situacaoJob = (j) => (j.status === 'pendente' && j.vencido ? 'vencido' : travado(j) ? 'travado' : j.status);
 const FILTROS = [
   { id: 'todos', nome: 'Todos', ok: () => true },
-  { id: 'fila', nome: 'Na fila', ok: (j) => (j.status === 'pendente' && !j.vencido) || j.status === 'imprimindo' },
+  { id: 'fila', nome: 'Na fila', ok: (j) => (j.status === 'pendente' && !j.vencido) || (j.status === 'imprimindo' && !travado(j)) },
   { id: 'impresso', nome: 'Impressos', ok: (j) => j.status === 'impresso' },
-  { id: 'erro', nome: 'Com erro', ok: (j) => j.status === 'erro' || j.status === 'expirado' || (j.status === 'pendente' && j.vencido) },
+  { id: 'erro', nome: 'Com erro', ok: (j) => j.status === 'erro' || j.status === 'expirado' || (j.status === 'pendente' && j.vencido) || travado(j) },
   { id: 'cancelado', nome: 'Cancelados', ok: (j) => j.status === 'cancelado' }
 ];
 const FILTROS_PC = [
@@ -839,6 +854,16 @@ function aviso(texto, tipo) {
   d.innerHTML = ic(tipo === 'erro' ? 'alerta' : tipo === 'ok' ? 'ok' : 'info') + '<span>' + esc(texto) + '</span>';
   $('#avisos').appendChild(d);
   setTimeout(() => d.remove(), tipo === 'erro' ? 7000 : 3800);
+}
+// Aviso que fica na tela enquanto uma ação em várias partes anda (o texto muda; some com fim()).
+function avisoAndamento(texto) {
+  const d = document.createElement('div');
+  d.className = 'andamento';
+  d.innerHTML = ic('info') + '<span></span>';
+  const sp = d.querySelector('span');
+  sp.textContent = texto;
+  $('#avisos').appendChild(d);
+  return { texto: (t) => { sp.textContent = t; }, fim: () => d.remove() };
 }
 function plural(n, um, varios) { return n === 1 ? um : varios; }
 function horaCheia(iso) { if (!iso) return '—'; const d = new Date(iso); return d.toLocaleDateString('pt-BR') + ' às ' + d.toLocaleTimeString('pt-BR'); }
@@ -912,7 +937,8 @@ async function rpc(fn, params) {
   if (!r.ok) {
     let msg = (corpo && corpo.message) || ('Erro ' + r.status + ' no Supabase.');
     if (r.status === 404 || (corpo && corpo.code === 'PGRST202')) {
-      msg = 'A Central de Impressão 2.0 não está instalada neste Supabase. Rode o central_impressao.sql no SQL Editor.';
+      msg = 'A Central de Impressão não está instalada neste Supabase, ou está numa versão anterior a este painel. ' +
+            'Rode o central_impressao.sql desta versão no SQL Editor (pode rodar por cima: não apaga nada).';
     } else if (r.status === 401 && /api key/i.test(msg)) {
       msg = 'O Supabase recusou a chave anon. Confira a chave em Conexão.';
     }
@@ -1066,13 +1092,21 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') $$('.fundo.aberto').forEach((m) => { if (m.id !== 'mSegredo') m.classList.remove('aberto'); });
 });
 let resolverConfirma = null;
-function confirmar(titulo, texto, botao) {
+// marcas = [{ chave, texto, marcado }]: caixinhas na confirmação (vêm marcadas, a não ser com marcado: false).
+// Quem chamou lê marcada('chave') depois que a pessoa confirmou.
+function confirmar(titulo, texto, botao, marcas) {
   $('#mConfirmaT').textContent = titulo;
   $('#cfTexto').textContent = texto;
   $('#cfOk').textContent = botao;
+  $('#cfMarcas').innerHTML = (marcas || []).map((m) => `<label class="marcar cf-marcar"><input type="checkbox" data-marca="${esc(m.chave)}"`
+    + `${m.marcado === false ? '' : ' checked'}><span>${esc(m.texto)}</span></label>`).join('');
   abrir('mConfirma');
   setTimeout(() => $('#cfVoltar').focus(), 50);
   return new Promise((ok) => { resolverConfirma = ok; });
+}
+function marcada(chave) {
+  const c = document.querySelector('#cfMarcas input[data-marca="' + chave + '"]');
+  return !!(c && c.checked);
 }
 function fecharConfirma(valor) {
   const r = resolverConfirma;
@@ -1192,10 +1226,11 @@ function desenharVisao(p) {
 
   const ult = estado.ultimos || [];
   pintar($('#vJobs'), ult.length ? ult.map((j) => {
-    const st = j.status === 'pendente' && j.vencido ? 'vencido' : j.status;
+    const st = situacaoJob(j);
     return `<li><span class="ult-tit">${esc(j.titulo || TIPO[j.tipo] || 'Trabalho')}${j.referencia ? ' · ' + esc(j.referencia) : ''}</span>
       <span class="badge b-${esc(st)}">${ROTULO[st] || esc(st)}</span>
-      <span class="ult-sub">nº ${j.id} em ${esc(j.impressora)} (${j.impressora_codigo})${j.espaco ? ', por ' + esc(j.espaco) : ''}</span>
+      <span class="ult-sub">nº ${j.id} em ${esc(j.impressora)} (${j.impressora_codigo})${j.espaco ? ', por ' + esc(j.espaco)
+        : j.espaco_excluido ? ', por ' + esc(j.espaco_excluido) + ' (espaço excluído)' : ''}</span>
       <span class="ult-hora num" title="${esc(horaCheia(j.criado_em))}">${hora(j.criado_em)} ${dia(j.criado_em) === 'hoje' ? '' : dia(j.criado_em)}</span></li>`;
   }).join('') : '<li class="vazio">Nenhum trabalho ainda.</li>');
 }
@@ -1296,7 +1331,8 @@ function desenharEspacos() {
     return `<article class="esp ${e.ativo ? '' : 'inativo'}" data-esp="${esc(e.nome)}">
       <div class="esp-cab">
         <div><h3>${esc(e.nome)}${e.ativo ? '' : '<span class="estado desat">Desativado</span>'}</h3>${e.descricao ? `<p class="esp-desc">${esc(e.descricao)}</p>` : ''}</div>
-        <div class="esp-chave"><small>Chave de API</small><code>${esc(e.chave_inicio)}…</code></div>
+        <div class="esp-chave" title="A chave inteira tem 44 caracteres e só aparece quando o espaço é criado ou quando você gera uma nova (botão Nova chave).">
+          <small>Chave começa com</small><code>${esc(e.chave_inicio)}…</code><span class="esp-chave-dica">a inteira só aparece ao criar ou em Nova chave</span></div>
       </div>
       <div class="esp-imps">${imps}</div>
       <div class="esp-pe">
@@ -1307,7 +1343,8 @@ function desenharEspacos() {
           <button class="cb" data-editar-esp="${esc(e.id)}">${ic('editar')}Editar</button>
           ${e.ativo ? `<button class="cb" data-nova-chave-esp="${esc(e.id)}">${ic('chave')}Nova chave</button>
                        <button class="cb del" data-desativar-esp="${esc(e.id)}">Desativar</button>`
-                    : `<button class="cb" data-reativar-esp="${esc(e.id)}">Reativar</button>`}
+                    : `<button class="cb" data-reativar-esp="${esc(e.id)}">Reativar</button>
+                       <button class="cb del" data-excluir-esp="${esc(e.id)}">${ic('lixo')}Excluir</button>`}
         </div>
       </div>
     </article>`;
@@ -1396,10 +1433,17 @@ function desenharFiltros() {
 }
 function linhaJob(j) {
   const vencido = j.status === 'pendente' && j.vencido;
-  const st = vencido ? 'vencido' : j.status;
-  const minutos = (estado.painel && estado.painel.config && estado.painel.config.max_idade_pendente_min) || 10;
+  const trav = travado(j);
+  const st = situacaoJob(j);
+  const cfg = (estado.painel && estado.painel.config) || {};
+  const minutos = cfg.max_idade_pendente_min || 10;
+  const minImp = cfg.max_tempo_imprimindo_min || 10;
+  // banco sem a 2.2 não manda "apagavel": o botão aparece e, se clicar, o aviso diz para rodar o SQL novo
+  const apagavel = j.apagavel ?? (vencido || FINAIS.includes(j.status));
   const titulo = j.titulo || TIPO[j.tipo] || 'Trabalho';
-  const quem = j.espaco ? j.espaco + (j.origem && j.origem !== j.espaco ? ' (' + j.origem + ')' : '') : (j.origem || 'painel');
+  const quem = j.espaco ? j.espaco + (j.origem && j.origem !== j.espaco ? ' (' + j.origem + ')' : '')
+    : j.espaco_excluido ? j.espaco_excluido + ' (espaço excluído' + (j.origem && j.origem !== j.espaco_excluido ? ', ' + j.origem : '') + ')'
+    : (j.origem || 'painel');
   const tam = j.largura_mm ? Number(j.largura_mm) + ' × ' + Number(j.altura_mm) + ' mm' : '';
   const det = [
     j.titulo ? `<span>${esc(TIPO[j.tipo] || j.tipo)}${tam ? ' ' + tam : ''}</span>` : (tam ? `<span>${tam}</span>` : ''),
@@ -1412,6 +1456,10 @@ function linhaJob(j) {
   if (vencido) {
     tipoMsg = 'erro';
     textoMsg = 'Passou de ' + minutos + ' min na fila: não sai mais, nem quando o PC voltar. Reimprima se ainda precisar.';
+  } else if (trav) {
+    tipoMsg = 'erro';
+    textoMsg = 'O PC parou no meio da impressão há mais de ' + minImp + ' min (desligou ou ficou sem internet). '
+      + 'Confira se a etiqueta saiu antes de reimprimir. Quando o PC voltar, vira erro; se ele não vai voltar, dá para excluir do histórico.';
   } else if (j.status === 'pendente' && !j.agente_online) {
     tipoMsg = 'info';
     textoMsg = 'PC sem sinal: espera até ' + minutos + ' min na fila; depois disso não sai mais.';
@@ -1419,7 +1467,7 @@ function linhaJob(j) {
     tipoMsg = j.status === 'impresso' ? 'aviso' : (j.status === 'erro' || j.status === 'expirado' ? 'erro' : 'info');
   }
   const msg = textoMsg ? `<p class="t-msg ${tipoMsg}">${ic(tipoMsg === 'info' ? 'info' : 'alerta')}<span>${esc(textoMsg)}</span></p>` : '';
-  const podeReimp = j.tem_conteudo && (vencido || ['impresso', 'erro', 'expirado', 'cancelado'].includes(j.status));
+  const podeReimp = j.tem_conteudo && (vencido || trav || FINAIS.includes(j.status));
   const aberto = estado.abertos.has(j.id);
   const acoes = (j.status === 'pendente' ? `<button class="cb del" data-cancelar="${j.id}">${ic('x')}Cancelar</button>` : '') +
                 (podeReimp ? `<button class="cb" data-reimprimir="${j.id}">${ic('reimprimir')}Reimprimir</button>` : '') +
@@ -1438,7 +1486,8 @@ function linhaJob(j) {
   const itens = [
     ['Situação', ROTULO[st] || st], ['Tipo', TIPO[j.tipo] || j.tipo],
     ['Tamanho', j.largura_mm ? Number(j.largura_mm) + ' × ' + Number(j.altura_mm) + ' mm' : 'o da impressora'],
-    ['Cópias', j.copias], ['Espaço', j.espaco || 'nenhum (enviado pelo painel)'], ['Sistema', j.origem || '—'],
+    ['Cópias', j.copias], ['Espaço', j.espaco || (j.espaco_excluido ? j.espaco_excluido + ' (excluído)' : 'nenhum (enviado pelo painel)')],
+    ['Sistema', j.origem || '—'],
     ['Referência', j.referencia || '—'],
     ['Impressora', j.impressora + (j.impressora_nome && j.impressora_nome !== j.impressora ? ' (no Windows: ' + j.impressora_nome + ')' : '') + ', código ' + j.impressora_codigo],
     ['PC', j.agente + ' (PC ' + j.agente_codigo + ')' + (j.empresa ? ', ' + j.empresa : '')], ['Tentativas', j.tentativas],
@@ -1449,7 +1498,11 @@ function linhaJob(j) {
     ${itens.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}
     ${j.mensagem ? `<div class="larga"><dt>Mensagem do agente</dt><dd>${esc(j.mensagem)}</dd></div>` : ''}
     ${meta ? `<div class="larga"><dt>Opções enviadas</dt><dd>${esc(meta)}</dd></div>` : ''}
-  </dl></td></tr>`;
+  </dl><div class="det-acoes">${apagavel
+    ? `<button class="cb del" data-excluir-job="${j.id}">${ic('lixo')}Excluir do histórico</button>`
+    : `<span class="det-nota">${j.status === 'pendente' ? 'Na fila: cancele primeiro para poder excluir do histórico.'
+        : 'Imprimindo: espere terminar para poder excluir do histórico. Se o PC parou no meio, dá para excluir quando passar de '
+          + minImp + ' min imprimindo.'}</span>`}</div></td></tr>`;
 }
 function desenharJobs() {
   desenharFiltros();
@@ -1508,7 +1561,8 @@ async function carregar() {
 document.addEventListener('click', async (e) => {
   const b = e.target.closest('[data-ir],[data-filtro],[data-filtrar],[data-filtro-pc],[data-copiar],[data-copiar-de],[data-copiar-uso],[data-uso-aba],[data-modelo],[data-origem],[data-tam],' +
     '[data-testar],[data-apelido],[data-sumidas],[data-detalhes],[data-add-pc],[data-novo-esp],[data-uso],[data-editar-esp],' +
-    '[data-cancelar],[data-reimprimir],[data-nova-chave-pc],[data-desativar-pc],[data-reativar-pc],[data-nova-chave-esp],[data-desativar-esp],[data-reativar-esp],[data-baixar-config],[data-baixar-instalador]');
+    '[data-cancelar],[data-reimprimir],[data-nova-chave-pc],[data-desativar-pc],[data-reativar-pc],[data-nova-chave-esp],[data-desativar-esp],[data-reativar-esp],[data-baixar-config],[data-baixar-instalador],' +
+    '[data-excluir-esp],[data-excluir-job],[data-limpar-hist]');
   if (!b) return;
   const d = b.dataset;
   if (d.ir) { e.preventDefault(); $$('.fundo.aberto').forEach((m) => m.classList.remove('aberto')); irPara(d.ir); return; }
@@ -1588,6 +1642,80 @@ document.addEventListener('click', async (e) => {
     } else if (d.reativarEsp) {
       await admin('print_admin_ativar_espaco', { p_espaco_id: d.reativarEsp, p_ativo: true });
       aviso('Espaço reativado.', 'ok');
+    } else if (d.excluirEsp) {
+      // conta de novo na hora: a tela pode estar com até 4 s, e o número da confirmação tem que ser o que sai
+      const lista = await admin('print_admin_espacos');
+      estado.espacos = lista;
+      const esp = lista.find((x) => x.id === d.excluirEsp);
+      if (!esp) { aviso('Este espaço não existe mais (talvez já tenha sido excluído).', 'erro'); carregar(); return; }
+      const n = Number(esp.trabalhos_terminados) || 0;          // saem do histórico, se marcar
+      const fila = Number(esp.trabalhos_na_fila) || 0;          // ainda iam imprimir: viram cancelado, se marcar
+      const imprimindo = Number(esp.trabalhos_imprimindo) || 0; // terminam normalmente
+      const marcas = [];
+      if (fila) {
+        marcas.push({ chave: 'fila', texto: 'Cancelar também ' + (fila === 1 ? 'o trabalho que está na fila' : 'os ' + fila + ' trabalhos que estão na fila')
+          + ' (não saem mais na impressora)' });
+      }
+      if (n) {
+        marcas.push({ chave: 'historico', texto: 'Apagar também ' + (n === 1 ? 'o trabalho terminado' : 'os ' + n + ' trabalhos terminados')
+          + ' deste espaço do histórico' });
+      }
+      if (!await confirmar('Excluir o espaço ' + esp.nome + ' de vez?',
+        'Não dá para desfazer: o espaço some do painel e a chave dele nunca mais funciona.' +
+        (imprimindo === 1 ? ' O trabalho que está imprimindo agora termina normalmente.'
+          : imprimindo > 1 ? ' Os ' + imprimindo + ' trabalhos que estão imprimindo agora terminam normalmente.' : ''),
+        'Excluir espaço', marcas)) return;
+      // sem a caixinha na tela, não apaga nem cancela nada (na dúvida, fica)
+      const params = { p_espaco_id: esp.id, p_apagar_historico: n ? marcada('historico') : false, p_cancelar_fila: fila ? marcada('fila') : false };
+      let r = {}, apagados = 0, cancelados = 0, voltas = 0, andamento = null;
+      try {
+        do {   // histórico grande vai em partes: cada chamada apaga até 5000 trabalhos
+          r = await admin('print_admin_excluir_espaco', params);
+          apagados += Number(r.trabalhos_apagados) || 0;
+          cancelados += Number(r.trabalhos_cancelados) || 0;
+          if (!r.excluido) {
+            andamento = andamento || avisoAndamento('');
+            andamento.texto('Excluindo o espaço ' + esp.nome + '… ' + apagados + ' ' + plural(apagados, 'trabalho apagado', 'trabalhos apagados') + ' até agora.');
+          }
+        } while (!r.excluido && ++voltas < 5000);
+      } finally {
+        if (andamento) andamento.fim();
+      }
+      if (!r.excluido) throw new Error('O espaço ' + esp.nome + ' ainda não terminou de ser excluído. Clique em Excluir de novo para continuar.');
+      aviso('Espaço ' + r.nome + ' excluído.'
+        + (apagados ? ' ' + apagados + ' ' + plural(apagados, 'trabalho apagado', 'trabalhos apagados') + ' do histórico.' : '')
+        + (cancelados ? ' ' + cancelados + ' ' + plural(cancelados, 'trabalho cancelado', 'trabalhos cancelados') + ' na fila.' : ''), 'ok');
+    } else if (d.excluirJob) {
+      const id = Number(d.excluirJob);
+      if (!await confirmar('Excluir o trabalho nº ' + id + ' do histórico?',
+        'Ele some do histórico e não dá para desfazer nem reimprimir depois. O sistema que mandou também não consegue mais consultar '
+        + 'nem reimprimir pelo nº ' + id + ', e ele deixa de contar nos números de hoje. As reimpressões feitas a partir dele continuam no histórico.',
+        'Excluir do histórico')) return;
+      await admin('print_admin_excluir_jobs', { p_ids: [id] });
+      estado.abertos.delete(id);
+      aviso('Trabalho nº ' + id + ' excluído do histórico.', 'ok');
+    } else if (b.hasAttribute('data-limpar-hist')) {
+      if (!await confirmar('Limpar o histórico?',
+        'Apaga todos os trabalhos terminados (impressos, com erro, cancelados, expirados, vencidos na fila e travados imprimindo) de todas '
+        + 'as impressoras e espaços, não só os que aparecem na lista. Os sistemas não conseguem mais consultar nem reimprimir esses trabalhos '
+        + 'pelo número, e os números de hoje da Visão geral e dos espaços recomeçam do zero. Ficam os que ainda estão na fila ou imprimindo '
+        + 'dentro do prazo. Não dá para desfazer.', 'Limpar histórico')) return;
+      let r = {}, apagados = 0, voltas = 0, andamento = null;
+      try {
+        do {   // histórico grande vai em partes: cada chamada apaga até 5000 trabalhos
+          r = await admin('print_admin_limpar_historico', {});
+          apagados += Number(r.apagados) || 0;
+          if (r.mais) {
+            andamento = andamento || avisoAndamento('');
+            andamento.texto('Limpando o histórico… ' + apagados + ' ' + plural(apagados, 'trabalho apagado', 'trabalhos apagados') + ' até agora.');
+          }
+        } while (r.mais && ++voltas < 5000);
+      } finally {
+        if (andamento) andamento.fim();
+      }
+      estado.abertos.clear();
+      aviso(apagados ? apagados + ' ' + plural(apagados, 'trabalho apagado', 'trabalhos apagados') + ' do histórico.'
+                     : 'O histórico já estava limpo.', 'ok');
     }
     carregar();
   } catch (err) {
